@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WEBGIS MBG Kota Yogyakarta</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css"/>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+
+.contact{
+padding:100px 70px;
+background:linear-gradient(to right,#1e3a8a,#2563eb);
+color:white;
+}
+
+.contact-container{
+display:flex;
+flex-direction:column;
+gap:35px;
+}
+
+.profile-card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.profile-header{
+background:linear-gradient(to right,#2563eb,#1d4ed8);
+color:white;
+padding:20px;
+}
+
+.profile-card table{
+width:100%;
+border-collapse:collapse;
+}
+
+.profile-card th{
+width:220px;
+background:#eff6ff;
+padding:18px;
+text-align:left;
+color:#1e293b;
+}
+
+.profile-card td{
+padding:18px;
+color:#475569;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#f1f5f9;
+color:#1e293b;
+}
+
+ /* ================= NAVBAR ================= */
+
+    nav{
+      width:100%;
+      background-color:#1e293b;
+      padding:18px 50px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .nav-left{
+      display:flex;
+      align-items:center;
+    }
+
+    nav h1{
+      color:white;
+      font-size:24px;
+      font-weight:bold;
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+      font-size:15px;
+    }
+
+    nav ul li a:hover{
+      color:#93c5fd;
+    }
+
+/* ================= HERO ================= */
+
+.hero{
+
+height:100vh;
+
+background:
+linear-gradient(rgba(0,0,0,0.6),
+rgba(0,0,0,0.6)),
+url('KOTA JOGJA.jpg');
+
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+
+padding:50px;
+
+color:white;
+
+}
+
+.hero-content{
+
+max-width:900px;
+
+}
+
+.hero h2{
+
+font-size:60px;
+
+margin-bottom:25px;
+
+line-height:1.3;
+
+}
+
+.hero p{
+
+font-size:20px;
+
+line-height:1.9;
+
+margin-bottom:35px;
+
+}
+
+.hero-btn{
+
+display:inline-block;
+
+padding:15px 35px;
+
+background:#2563eb;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:12px;
+
+font-weight:bold;
+
+transition:0.3s;
+
+}
+
+.hero-btn:hover{
+
+background:#1d4ed8;
+
+transform:scale(1.05);
+
+}
+
+/* ================= ABOUT ================= */
+
+.about{
+
+padding:100px 70px;
+
+background:
+linear-gradient(to right,
+rgba(219,234,254,0.95),
+rgba(191,219,254,0.95));
+
+}
+
+.about h2{
+
+text-align:center;
+
+font-size:42px;
+
+margin-bottom:35px;
+
+}
+
+.about p{
+
+text-align:center;
+
+font-size:18px;
+
+line-height:2;
+
+max-width:950px;
+
+margin:auto;
+
+color:#334155;
+
+}
+
+/* ================= FEATURES ================= */
+
+.features{
+
+padding:100px 70px;
+
+background:
+linear-gradient(rgba(248,250,252,0.95),
+rgba(248,250,252,0.95)),
+url('KOTA JOGJA.jpg');
+
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+}
+
+.features h2{
+
+text-align:center;
+
+font-size:42px;
+
+margin-bottom:60px;
+
+}
+
+.feature-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+
+gap:30px;
+
+}
+
+.card{
+
+background:white;
+
+padding:35px;
+
+border-radius:20px;
+
+box-shadow:
+0 4px 15px rgba(0,0,0,0.08);
+
+transition:0.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.card h3{
+
+margin-bottom:18px;
+
+color:#2563eb;
+
+font-size:23px;
+
+}
+
+.card p{
+
+color:#475569;
+
+line-height:1.9;
+
+font-size:15px;
+
+}
+
+/* ================= MAP ================= */
+
+.map-section{
+
+padding:100px 70px;
+
+background:#f8fafc;
+
+text-align:center;
+
+}
+
+.map-section h2{
+
+font-size:42px;
+
+margin-bottom:20px;
+
+}
+
+.map-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+
+gap:25px;
+
+margin-top:40px;
+margin-bottom:40px;
+
+}
+
+.map-card{
+
+background:#eff6ff;
+
+padding:30px;
+
+border-radius:20px;
+
+cursor:pointer;
+
+transition:0.3s;
+
+box-shadow:
+0 4px 15px rgba(0,0,0,0.1);
+
+}
+
+.map-card:hover{
+
+transform:translateY(-8px);
+
+background:#dbeafe;
+
+}
+
+#mapleaflet{
+
+width:100%;
+
+height:700px;
+
+border-radius:20px;
+
+margin-top:30px;
+
+box-shadow:
+0 4px 20px rgba(0,0,0,0.2);
+
+}
+
+/* ================= DROPDOWN ================= */
+
+select,
+button{
+
+padding:14px;
+
+border-radius:10px;
+
+border:1px solid #ccc;
+
+font-size:15px;
+
+margin:5px;
+
+}
+
+button{
+
+background:#2563eb;
+
+color:white;
+
+border:none;
+
+cursor:pointer;
+
+}
+
+/* ================= LEGENDA ================= */
+
+.legend{
+
+background:white;
+
+padding:15px;
+
+border-radius:12px;
+
+line-height:1.8;
+
+box-shadow:
+0 2px 10px rgba(0,0,0,0.2);
+
+}
+
+/* ================= REPORT ================= */
+
+.report{
+
+padding:100px 70px;
+
+background:
+linear-gradient(rgba(15,23,42,0.80),
+rgba(15,23,42,0.80)),
+url('KOTA JOGJA.jpg');
+
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+color:white;
+
+}
+
+.report h2{
+
+text-align:center;
+
+font-size:48px;
+
+margin-bottom:18px;
+
+}
+
+.report p{
+
+text-align:center;
+
+max-width:900px;
+
+margin:auto;
+
+line-height:2;
+
+color:#e2e8f0;
+
+margin-bottom:60px;
+
+font-size:17px;
+
+}
+
+.report-container{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:40px;
+
+align-items:start;
+
+}
+
+.info-box{
+
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(10px);
+
+padding:40px;
+
+border-radius:25px;
+
+border:1px solid rgba(255,255,255,0.15);
+
+}
+
+.info-item p{
+text-align:justify;
+text-justify:inter-word;
+line-height:2;
+color:#e2e8f0;
+font-size:16px;
+}
+
+.report-form{
+
+background:rgba(255,255,255,0.96);
+
+padding:40px;
+
+border-radius:25px;
+
+}
+
+.form-group{
+
+margin-bottom:25px;
+
+}
+
+.form-group label{
+
+display:block;
+
+margin-bottom:10px;
+
+font-weight:bold;
+
+color:#1e293b;
+
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+
+width:100%;
+
+padding:15px;
+
+border-radius:12px;
+
+border:1px solid #cbd5e1;
+
+font-size:15px;
+
+}
+
+.form-group textarea{
+
+height:140px;
+
+resize:none;
+
+}
+
+.submit-btn{
+
+width:100%;
+
+padding:16px;
+
+border:none;
+
+border-radius:14px;
+
+background:
+linear-gradient(to right,
+#2563eb,
+#1d4ed8);
+
+color:white;
+
+font-size:16px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+.hero h2{
+font-size:38px;
+}
+
+.about,
+.features,
+.map-section,
+.report{
+padding:80px 30px;
+}
+
+.report-container{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+    
+<nav>
+WEBGIS MBG SEKOLAH MENENGAH ATAS KOTA YOGYAKARTA
+</nav>
+<!-- ================= NAVBAR ================= -->
+
+  <nav>
+
+    <div class="nav-left">
+
+      <div class="menu-btn" onclick="openSidebar()">
+        ☰
+      </div>
+
+      <h1>WEBGIS MBG</h1>
+
+    </div>
+
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#features">Fitur</a></li>
+      <li><a href="#map">Peta</a></li>
+      <li><a href="#report">Informasi</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+
+  </nav>
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <h2>
+      WEBGIS ANALISIS DISTRIBUSI MBG
+      SEKOLAH MENEGAH ATAS DI KOTA YOGYAKARTA
+    </h2>
+
+    <p>
+      Website ini dirancang untuk menampilkan
+      persebaran SMA terlayani, SMA belum terlayani,
+      lokasi SPPG, analisis buffer pelayanan,
+      serta routing distribusi Program
+      Makan Bergizi Gratis (MBG) Sekolah Menengah Atas
+      di Kota Yogyakarta.
+    </p>
+
+    <a href="#map" class="hero-btn">
+      Lihat Peta
+    </a>
+
+  </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about" id="about">
+
+  <h2>Tentang Project</h2>
+
+  <p>
+    WebGIS ini dikembangkan sebagai media
+    visualisasi spasial untuk menganalisis
+    distribusi Program Makan Bergizi Gratis (MBG)
+    pada jenjang Sekolah Menengah Atas
+    di Kota Yogyakarta.
+
+    Sistem ini menampilkan persebaran SMA,
+    lokasi SPPG, area jangkauan buffer pelayanan,
+    serta analisis routing distribusi MBG
+    dari titik SPPG menuju SMA tujuan.
+  </p>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features" id="features">
+
+  <h2>Fitur WebGIS</h2>
+
+  <div class="feature-grid">
+
+    <div class="card">
+
+      <h3>📍 Data SMA</h3>
+
+      <p>
+        Menampilkan persebaran SMA
+        terlayani dan belum terlayani
+        di Kota Yogyakarta.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>🏢 Data SPPG</h3>
+
+      <p>
+        Menampilkan lokasi titik
+        dapur SPPG sebagai pusat
+        distribusi MBG.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>🟦 Analisis Buffer</h3>
+
+      <p>
+        Menampilkan area jangkauan
+        pelayanan MBG berdasarkan
+        radius buffer 500m.
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <h3>🛣 Routing Distribusi</h3>
+
+      <p>
+        Menampilkan jalur routing
+        distribusi dari titik SPPG
+        menuju SMA tujuan.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="map-section" id="map">
+
+<h1>Peta WebGIS</h1>
+<p>
+Klik fitur untuk menampilkan data pada peta.
+</p>
+<div class="map-grid">
+
+<div class="map-card" onclick="showSMA()">
+📍 Data SMA
+</div>
+
+<div class="map-card" onclick="showSPPG()">
+🏢 Data SPPG
+</div>
+
+<div class="map-card" onclick="showBuffer()">
+🟦 Buffer
+</div>
+
+</div>
+
+<!-- DROPDOWN -->
+
+<div>
+
+<select id="selectSMA">
+
+<option value="">
+-- Pilih SMA --
+</option>
+
+</select>
+
+<select id="selectSPPG">
+
+<option value="">
+-- Pilih SPPG --
+</option>
+
+</select>
+
+<button onclick="pilihRouting()">
+Cari Routing
+</button>
+
+</div>
+
+<!-- MAP -->
+
+<div id="mapleaflet"></div>
+
+</section>
+
+<!-- ================= REPORT ================= -->
+
+<section class="report" id="report">
+
+<h2>Pusat Informasi & Pengaduan</h2>
+
+<p>
+Halaman ini digunakan untuk memberikan informasi,
+laporan, maupun masukan terkait distribusi
+Program Makan Bergizi Gratis (MBG).
+</p>
+
+<div class="report-container">
+
+<!-- INFO -->
+
+<div class="info-box">
+
+<h3>Informasi Layanan</h3>
+
+<div class="info-item">
+
+<h4>📍 Laporan Distribusi</h4>
+
+<p>
+Pengguna dapat melaporkan kendala distribusi
+MBG pada sekolah tertentu.
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>📢 Informasi Lapangan</h4>
+
+<p>
+Memberikan informasi kondisi lapangan,
+keterlambatan distribusi,
+maupun kekurangan layanan MBG.
+</p>
+
+</div>
+
+<div class="info-item">
+
+<h4>💡 Saran & Masukan</h4>
+
+<p>
+Memberikan saran untuk pengembangan
+sistem distribusi MBG.
+</p>
+
+</div>
+
+</div>
+
+<!-- FORM -->
+
+<div class="report-form">
+
+<div class="form-group">
+
+<label>Nama Lengkap</label>
+
+<input
+type="text"
+id="nama"
+placeholder="Masukkan nama lengkap">
+
+</div>
+
+<div class="form-group">
+
+<label>Status Pengguna</label>
+
+<select id="status">
+<option>Mahasiswa</option>
+<option>Masyarakat</option>
+<option>Pihak Sekolah</option>
+<option>Pengelola MBG</option>
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Lokasi / Wilayah</label>
+
+<input
+type="text"
+id="lokasi"
+placeholder="Contoh : SMA Negeri 1 Yogyakarta">
+
+</div>
+
+<div class="form-group">
+
+<label>Pesan / Informasi</label>
+
+<textarea
+id="pesan"
+placeholder="Tuliskan informasi atau laporan di sini...">
+</textarea>
+
+</div>
+
+<button
+class="submit-btn"
+onclick="kirimInformasi()">
+Kirim Informasi
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= TIM PENGEMBANG ================= -->
+
+<section class="contact" id="contact">
+
+<h2 style="
+text-align:center;
+font-size:42px;
+margin-bottom:50px;
+color:white;
+">
+Tim Pengembang
+</h2>
+
+<div class="contact-container">
+
+<!-- CARD 1 -->
+
+<div class="profile-card">
+
+<div class="profile-header">
+<h3>Naysilla Aprilia Rivai</h3>
+</div>
+
+<table>
+
+<tr>
+<th>Peran</th>
+<td>Frontend Developer</td>
+</tr>
+
+<tr>
+<th>Email</th>
+<td>117230012@student.upnyk.ac.id</td>
+</tr>
+
+<tr>
+<th>Instagram</th>
+<td>@nysillaprl_</td>
+</tr>
+
+<tr>
+<th>WhatsApp</th>
+<td>085881434496</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- CARD 2 -->
+
+<div class="profile-card">
+
+<div class="profile-header">
+<h3>Vera Agustin Dwi Maharani</h3>
+</div>
+
+<table>
+
+<tr>
+<th>Peran</th>
+<td>Analisis SIG</td>
+</tr>
+
+<tr>
+<th>Email</th>
+<td>117230025@student.upnyk.ac.id</td>
+</tr>
+
+<tr>
+<th>Instagram</th>
+<td>@veramhrnn</td>
+</tr>
+
+<tr>
+<th>WhatsApp</th>
+<td>085842063910</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer style="
+background:#1e293b;
+color:white;
+text-align:center;
+padding:30px;
+line-height:1.8;
+">
+
+<p>
+Final Project Praktikum SIG Terapan 2026
+<br>
+Teknik Geomatika UPN "Veteran" Yogyakarta
+</p>
+
+</footer>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+<script>
+
+// MAP
+
+const map = L.map('mapleaflet').setView(
+[-7.801194,110.364917],
+12
+);
+
+// BASEMAP
+
+L.tileLayer(
+'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+{
+attribution:'© OpenStreetMap'
+}
+).addTo(map);
+
+// VARIABLE
+
+let smaLayer;
+let sppgLayer;
+let bufferLayer;
+let activeRoute;
+
+let smaFeatures = [];
+let sppgFeatures = [];
+
+// =========================
+// LOAD SMA TERLAYANI
+// =========================
+
+fetch('SMA_TERLAYANI.geojson')
+
+.then(res => res.json())
+
+.then(data => {
+
+smaFeatures = data.features;
+
+let dropdown =
+document.getElementById("selectSMA");
+
+// dropdown
+
+data.features.forEach(function(feature,index){
+
+let props = feature.properties;
+
+console.log(props);
+
+let nama =
+
+props.Nama ||
+props.NAMA_SEK ||
+props.NAMA_SMA ||
+props.SEKOLAH ||
+props.sekolah ||
+props.nama ||
+props.NAMA ||
+props.namobj ||
+props.NAMOBJ ||
+Object.values(props)[0];
+
+let option =
+document.createElement("option");
+
+option.value = index;
+option.text = nama;
+
+dropdown.appendChild(option);
+
+});
+
+// layer
+
+let smaHijau = L.geoJSON(data,{
+
+pointToLayer:function(feature,latlng){
+
+return L.circleMarker(latlng,{
+
+radius:7,
+fillColor:'green',
+color:'white',
+weight:1,
+fillOpacity:1
+
+});
+
+},
+
+onEachFeature:function(feature,layer){
+
+layer.bindPopup(`
+<div style="width:220px">
+
+<h3 style="color:green;margin-bottom:10px;">
+🏫 ${feature.properties["Nama Sekolah"]}
+</h3>
+
+<b>📍 Kecamatan :</b><br>
+${feature.properties["Kecamatan"]}<br><br>
+
+<b>👨‍🎓 Jumlah Siswa :</b><br>
+${feature.properties["Jumlah Siswa"]} Siswa<br><br>
+
+
+</div>
+
+`);
+}
+});
+
+// LOAD MERAH
+
+fetch('SMA_BELUM TERLAYANI.geojson')
+
+.then(res => res.json())
+
+.then(data2 => {
+
+let smaMerah = L.geoJSON(data2,{
+
+pointToLayer:function(feature,latlng){
+
+return L.circleMarker(latlng,{
+
+radius:7,
+fillColor:'red',
+color:'white',
+weight:1,
+fillOpacity:1
+
+});
+
+},
+
+onEachFeature:function(feature,layer){
+
+layer.bindPopup(`
+
+<div style="width:220px">
+
+<h3 style="color:red;">
+🏫 ${feature.properties["Nama Sekol"]}
+</h3>
+
+<hr>
+
+📍 <b>Kecamatan :</b><br>
+${feature.properties["Kecamatan"]}<br><br>
+
+👨‍🎓 <b>Jumlah Siswa :</b><br>
+${feature.properties["Jumlah Sis"]} Siswa<br><br>
+
+</div>
+
+`);
+
+}
+});
+
+// gabung
+
+smaLayer = L.layerGroup([
+smaHijau,
+smaMerah
+]);
+
+});
+
+});
+
+// =========================
+// LOAD SPPG
+// =========================
+
+fetch('datasppg.geojson')
+
+.then(res => res.json())
+
+.then(data => {
+
+sppgFeatures = data.features;
+
+let dropdown =
+document.getElementById("selectSPPG");
+
+data.features.forEach(function(feature,index){
+
+let props = feature.properties;
+
+let nama =
+
+props["Nama SPPG"] ||
+
+props.Nama_SPPG ||
+props.NAMA_SPPG ||
+props.nama_sppg ||
+props.nama ||
+props.NAMA ||
+props.namobj ||
+props.NAMOBJ ||
+
+("SPPG " + (index+1));
+
+let option =
+document.createElement("option");
+
+option.value = index;
+option.text = nama;
+
+dropdown.appendChild(option);
+
+});
+
+// layer
+
+sppgLayer = L.geoJSON(data,{
+
+pointToLayer:function(feature,latlng){
+
+return L.circleMarker(latlng,{
+
+radius:9,
+fillColor:'blue',
+color:'white',
+weight:2,
+fillOpacity:1
+
+});
+
+},
+onEachFeature:function(feature,layer){
+
+layer.bindPopup(`
+
+<div style="width:250px">
+
+<h3 style="color:#2563eb;margin-bottom:10px;">
+🏢 ${feature.properties["Nama SPPG"]}
+</h3>
+
+<hr>
+
+📍 <b>Kecamatan :</b><br>
+${feature.properties["Kecamatan"]}<br><br>
+
+🏘 <b>Kelurahan :</b><br>
+${feature.properties["Kelurahan"]}<br><br>
+
+🛣 <b>Alamat :</b><br>
+${feature.properties["Alamat"]}<br><br>
+
+🍱 <b>Kapasitas :</b><br>
+${feature.properties["Kapasitas Porsi/Hari"]}
+
+</div>
+
+`);
+
+}
+});
+
+});
+
+// =========================
+// BUFFER
+// =========================
+
+fetch('Buffer500m.geojson')
+
+.then(res => res.json())
+
+.then(data => {
+
+bufferLayer = L.geoJSON(data,{
+
+style:{
+color:'blue',
+weight:2,
+fillOpacity:0.2
+}
+
+});
+
+});
+
+// =========================
+// SHOW LAYER
+// =========================
+
+function showSMA(){
+
+if(smaLayer){
+
+smaLayer.addTo(map);
+
+}
+
+}
+
+function showSPPG(){
+
+if(sppgLayer){
+
+sppgLayer.addTo(map);
+
+}
+
+}
+
+function showBuffer(){
+
+if(bufferLayer){
+
+bufferLayer.addTo(map);
+
+}
+
+}
+
+// =========================
+// ROUTING SHORTEST PATH
+// =========================
+
+function pilihRouting(){
+
+let smaIndex =
+document.getElementById("selectSMA").value;
+
+let sppgIndex =
+document.getElementById("selectSPPG").value;
+
+if(smaIndex==="" || sppgIndex===""){
+
+alert("Pilih SMA dan SPPG!");
+
+return;
+
+}
+
+// hapus routing lama
+
+if(activeRoute){
+
+map.removeControl(activeRoute);
+
+}
+
+// ambil data
+
+let sma =
+smaFeatures[smaIndex];
+
+let sppg =
+sppgFeatures[sppgIndex];
+
+// koordinat
+
+let smaCoord =
+sma.geometry.coordinates;
+
+let sppgCoord =
+sppg.geometry.coordinates;
+
+// routing jalan asli
+
+activeRoute = L.Routing.control({
+
+waypoints:[
+
+L.latLng(
+sppgCoord[1],
+sppgCoord[0]
+),
+
+L.latLng(
+smaCoord[1],
+smaCoord[0]
+)
+
+],
+
+routeWhileDragging:false,
+
+addWaypoints:false,
+
+draggableWaypoints:false,
+
+fitSelectedRoutes:true,
+
+show:false,
+
+lineOptions:{
+
+styles:[{
+
+color:'green',
+weight:6,
+opacity:0.8
+
+}]
+
+},
+
+createMarker:function(){
+
+return null;
+
+}
+
+}).addTo(map);
+
+// hitung jarak
+
+let dx =
+smaCoord[0] - sppgCoord[0];
+
+let dy =
+smaCoord[1] - sppgCoord[1];
+
+let distance =
+Math.sqrt(dx*dx + dy*dy) * 111;
+
+// status buffer
+
+let status =
+distance <= 0.5
+? "✅ Masuk Buffer"
+: "❌ Di luar Buffer";
+
+// popup
+
+L.popup()
+
+.setLatLng([
+smaCoord[1],
+smaCoord[0]
+])
+
+.setContent(
+
+"<h3>Routing Distribusi</h3>" +
+
+"<b>Jarak:</b> " +
+
+distance.toFixed(2) +
+
+" Km<br><br>" +
+
+status
+
+)
+
+.openOn(map);
+
+}
+
+// =========================
+// LEGENDA
+// =========================
+
+var legend = L.control({
+position:'bottomright'
+});
+
+legend.onAdd = function(){
+
+var div =
+L.DomUtil.create('div','legend');
+
+div.innerHTML =
+
+"<h4>Legenda</h4>" +
+
+"<p>🟢 SMA Terlayani</p>" +
+
+"<p>🔴 SMA Belum Terlayani</p>" +
+
+"<p>🔵 Titik SPPG</p>" +
+
+"<p>🟦 Buffer</p>";
+
+return div;
+
+};
+
+legend.addTo(map);
+
+function kirimInformasi(){
+
+const nama =
+document.getElementById("nama").value;
+
+const status =
+document.getElementById("status").value;
+
+const lokasi =
+document.getElementById("lokasi").value;
+
+const pesan =
+document.getElementById("pesan").value;
+
+if(
+nama === "" ||
+lokasi === "" ||
+pesan === ""
+){
+alert("Lengkapi data terlebih dahulu!");
+return;
+}
+
+const formData = new FormData();
+
+formData.append("nama", nama);
+formData.append("status", status);
+formData.append("lokasi", lokasi);
+formData.append("pesan", pesan);
+
+fetch(
+"https://script.google.com/macros/s/AKfycbxe1EoQ-GSY9yNkegrEeu2CHhKCCaM4iKxLsBYQdY4cgSpcPFt2hbgToQ1xn9wlb6qz/exec",
+{
+method:"POST",
+body: formData
+}
+)
+
+.then(() => {
+
+Swal.fire({
+icon: 'success',
+title: 'Laporan Terkirim',
+text: 'Terima kasih atas informasi yang Anda berikan.',
+showConfirmButton: false,
+timer: 2500
+});
+
+document.getElementById("nama").value = "";
+document.getElementById("lokasi").value = "";
+document.getElementById("pesan").value = "";
+
+})
+
+.catch(error => {
+
+console.error(error);
+
+Swal.fire({
+icon: 'error',
+title: 'Gagal!',
+text: 'Laporan gagal dikirim.',
+confirmButtonText: 'Coba Lagi'
+});
+
+});
+
+}
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>
+
